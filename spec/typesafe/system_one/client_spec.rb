@@ -235,6 +235,12 @@ RSpec.describe TypeSafe::SystemOne::Client do
     end
   end
 
+  describe 'inspect' do
+    it 'does not print the API key' do
+      expect([client.inspect, client.to_s, client.pretty_inspect]).to all(satisfy { |text| !text.include?('secret-key') })
+    end
+  end
+
   describe 'state confidentiality' do
     it 'never puts the request state into error messages' do
       [{ status: 500, body: 'oops' }, { status: 422, body: '{"detail":[{"msg":"bad"}]}' }, { status: 200, body: 'junk' }].each do |reply|

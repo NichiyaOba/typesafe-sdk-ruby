@@ -42,6 +42,15 @@ module TypeSafe
         Response.from_h(parse_success(response), expected_types: expected_types)
       end
 
+      def inspect
+        "#<#{self.class.name} base_url=#{@base_url.inspect} model=#{@model.inspect} timeout=#{@timeout} api_key=[REDACTED]>"
+      end
+      alias_method :to_s, :inspect
+
+      def pretty_print(printer)
+        printer.text(inspect)
+      end
+
       private
 
       def env_or(name, default)
