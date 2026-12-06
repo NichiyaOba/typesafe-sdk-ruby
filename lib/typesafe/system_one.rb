@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+require_relative 'system_one/version'
+require_relative 'system_one/errors'
+require_relative 'system_one/image'
+require_relative 'system_one/questions/choice'
+require_relative 'system_one/questions/score'
+require_relative 'system_one/questions/noul'
+require_relative 'system_one/questions/box'
+require_relative 'system_one/answers/choice'
+require_relative 'system_one/answers/score'
+require_relative 'system_one/answers/noul'
+require_relative 'system_one/answers/box'
+require_relative 'system_one/answers'
+require_relative 'system_one/usage'
+require_relative 'system_one/response'
+require_relative 'system_one/client'
