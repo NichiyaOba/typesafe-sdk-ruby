@@ -73,6 +73,16 @@ RSpec.describe TypeSafe::SystemOne::Client do
       expect(stub).to have_been_requested
     end
 
+    it 'opts into images with the TypeSafe-Danger-Zone-Images header only when assets are sent' do
+      image = TypeSafe::SystemOne::Image.new(data: 'abc', format: :png)
+      stub_request(:post, url).to_return(status: 200, body: ok_body, headers: json_headers)
+
+      client.ask(state: 's', questions: questions, assets: { a1: image })
+      client.ask(state: 's', questions: questions)
+
+      expect(a_request(:post, url).with(headers: { 'TypeSafe-Danger-Zone-Images' => 'true' })).to have_been_made.once
+    end
+
     it 'uses the model passed to #ask' do
       stub = stub_request(:post, url).with { |req| JSON.parse(req.body)['model'] == 'other' }
                                      .to_return(status: 200, body: ok_body)

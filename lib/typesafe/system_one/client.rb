@@ -19,6 +19,7 @@ module TypeSafe
       BACKOFF_JITTER = 0.25
       TOTAL_RETRY_BUDGET = 30.0
       QUESTION_TYPES = [Questions::Choice, Questions::Score, Questions::Noul, Questions::Box].freeze
+      IMAGES_OPT_IN_HEADER = 'TypeSafe-Danger-Zone-Images'
       USER_AGENT = "typesafe-system-one/#{VERSION} ruby/#{RUBY_VERSION}".freeze
 
       def initialize(api_key: ENV.fetch('TYPESAFE_API_KEY', nil), base_url: nil, model: nil, timeout: DEFAULT_TIMEOUT)
@@ -36,8 +37,10 @@ module TypeSafe
         raise ArgumentError, 'state is required' if state.nil?
 
         normalized = normalize_questions(questions)
-        payload = JSON.generate(build_body(state, normalized, model || @model, normalize_assets(assets)))
-        response = post_with_retries(payload)
+        body = build_body(state, normalized, model || @model, normalize_assets(assets))
+        headers = request_headers
+        headers[IMAGES_OPT_IN_HEADER] = 'true' if body.key?(:assets)
+        response = post_with_retries(JSON.generate(body), headers)
         expected_types = normalized.transform_values { |question| question.to_h[:type] }
         Response.from_h(parse_success(response), expected_types: expected_types)
       end
@@ -114,12 +117,12 @@ module TypeSafe
         }
       end
 
-      def post_with_retries(payload)
+      def post_with_retries(payload, headers)
         started = monotonic_now
         attempt = 0
         begin
           attempt += 1
-          perform(payload)
+          perform(payload, headers)
         rescue APIError, ConnectionError => e
           delay = next_delay(e, attempt, started)
           raise unless delay
@@ -143,8 +146,8 @@ module TypeSafe
         RETRYABLE_STATUSES.include?(error.status)
       end
 
-      def perform(payload)
-        response = connection.post("#{@base_url}#{PATH}", payload, request_headers)
+      def perform(payload, headers)
+        response = connection.post("#{@base_url}#{PATH}", payload, headers)
         return response if response.status.between?(200, 299)
 
         raise APIError.new(status: response.status, body: parse_error_body(response.body), headers: response.headers)

@@ -93,6 +93,9 @@ The placeholder key (`asset-1`) is replaced by the image wherever it appears ins
 | `ResponseError` | the response is not the expected JSON shape |
 
 All inherit from `TypeSafe::SystemOne::Error`. Invalid questions or images raise `ArgumentError`.
+Requests that carry `assets` are sent with `TypeSafe-Danger-Zone-Images: true`, the opt-in the API
+requires for its experimental image support.
+
 Error messages never include the request body (`state`). `APIError#body` and `#headers` are the
 server's raw reply and may echo what you sent, so do not log them as-is.
 
