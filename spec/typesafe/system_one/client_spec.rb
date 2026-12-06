@@ -42,7 +42,7 @@ RSpec.describe TypeSafe::SystemOne::Client do
       stub = stub_request(:post, url).with do |req|
         body = JSON.parse(req.body)
         req.headers['Authorization'] == 'Bearer secret-key' &&
-          req.headers['User-Agent'] == "typesafe-system-one/#{TypeSafe::SystemOne::VERSION} ruby/#{RUBY_VERSION}" &&
+          req.headers['User-Agent'] == "typesafe-sdk-ruby/#{TypeSafe::SystemOne::VERSION} ruby/#{RUBY_VERSION}" &&
           req.headers['Content-Type'] == 'application/json' &&
           body['model'] == 'jev-latest' && body['state'] == secret_state &&
           body['questions']['tone'] == { 'type' => 'choice', 'instructions' => 'Tone?',
