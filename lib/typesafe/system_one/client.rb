@@ -20,7 +20,7 @@ module TypeSafe
       TOTAL_RETRY_BUDGET = 30.0
       QUESTION_TYPES = [Questions::Choice, Questions::Score, Questions::Noul, Questions::Box].freeze
       IMAGES_OPT_IN_HEADER = 'TypeSafe-Danger-Zone-Images'
-      USER_AGENT = "typesafe-sdk-ruby/#{VERSION} ruby/#{RUBY_VERSION}".freeze
+      USER_AGENT = "typesafe-system-one/#{VERSION} ruby/#{RUBY_VERSION}".freeze
 
       def initialize(api_key: ENV.fetch('TYPESAFE_API_KEY', nil), base_url: nil, model: nil, timeout: DEFAULT_TIMEOUT)
         @api_key = api_key.to_s.strip

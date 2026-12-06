@@ -1,4 +1,4 @@
-# typesafe-sdk-ruby
+# typesafe-system-one
 
 **Unofficial, experimental Ruby client for the [TypeSafe AI](https://typesafe.ai) System One API.**
 This is a community prototype. It is not affiliated with, endorsed by, or supported by TypeSafe.
@@ -9,7 +9,7 @@ The client design follows the official Python SDK.
 ## Installation
 
 ```ruby
-gem 'typesafe-sdk-ruby'
+gem 'typesafe-system-one'
 ```
 
 Requires Ruby 3.3 or later. The only runtime dependency is Faraday 2.

@@ -3,7 +3,7 @@
 require_relative 'lib/typesafe/system_one/version'
 
 Gem::Specification.new do |spec|
-  spec.name = 'typesafe-sdk-ruby'
+  spec.name = 'typesafe-system-one'
   spec.version = TypeSafe::SystemOne::VERSION
   spec.authors = ['NichiyaOba']
   spec.summary = 'Unofficial, experimental Ruby client for the TypeSafe AI System One API'
